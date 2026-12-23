@@ -23,8 +23,9 @@
   const cursorClock = t => new Date(Math.round(t*1000)).toISOString().slice(11,23);
   const number = x => Number(x.toPrecision(3)).toString().replace("-", "−");
   const panels = [$("origin"), $("seismic"), $("pressure")];
-  const ground = $("groundTrace"), pressure = d.samples.izhRms;
-  let component = "BHZ";
+  const ground = $("groundTrace"), source = $("airSource"), band = $("airBand");
+  const pressure = () => d.samples[source.value + (d.samples[source.value].raw ? "" : band.value)];
+  let previous = [ground.value, source.value, band.value];
   // The shared view uses a single clock. Event buttons align the seismic
   // and pressure guides on screen while preserving both local timestamps.
   const events = [...document.querySelectorAll("[data-event]")];
@@ -88,7 +89,7 @@
         for(let t=first;t<=last;t+=60)line(X(t),bottom,X(t),bottom+(t%300===0?5:2),grey,.8);
       }
     } else {
-      const s=k===1?seismic():pressure;
+      const s=k===1?seismic():pressure();
       const [a,b]=traceBounds(s, lo, hi);
       const xAt=i=>X(s.start+i/s.hz);
       let min=Infinity,max=-Infinity;
@@ -161,6 +162,12 @@
       if(guides() && d.origin.B>=lo && d.origin.B<=hi)line(X(d.origin.B),top,X(d.origin.B),bottom,violet,1.4,[5,4]);
     }
     const marks=guides() ? [d.origin,d.ground,d.late][k] : {};
+    const early=k===2 && guides() && event && span<=100 && d.early[event];
+    if(early && early>=lo && early<=hi) {
+      const x=X(early);
+      line(x,top,x,bottom,"#9ca2a9",.8,[2,3]);
+      text(clamp(x, left+18, right-18),14,event+" early",event==="B"?violet:ink,"center",true);
+    }
     // Leave room between nearby letters on narrow screens. Only their
     // labels move. Lines and symbols stay at their timing guides.
     const labels=Object.entries(marks).filter(([,t])=>t>=lo && t<=hi)
@@ -194,7 +201,7 @@
         }
         ctx.restore();
       }
-      text(label,y,name,color,"center",true);
+      text(label,y,early && event===name ? name+" late" : name,color,"center",true);
     }
     if(cursor!==null && (k || !event)) {
       const x=X(cursor+offset);
@@ -217,7 +224,7 @@
     render(panels[1],1,lo,hi);
     render(panels[2],2,lo+delay,hi+delay,delay);
     $("groundValue").textContent=cursor===null?"":reading(seismic(),cursor,"counts");
-    $("airValue").textContent=cursor===null?"":reading(pressure,cursor+delay,"Pa");
+    $("airValue").textContent=cursor===null?"":reading(pressure(),cursor+delay,pressure().raw?"counts":"Pa");
   }
   function schedule(){
     if(document.hidden){draw();return;}
@@ -236,7 +243,10 @@
     $("plus").disabled=span<=minimum;
     $("reset").setAttribute("aria-pressed",String(!event && span===d.duration));
     for(const b of events)b.setAttribute("aria-pressed",String(b.dataset.event===event));
-    $("rms").checked=seismic().hz===1;
+    $("rms").checked=ground.value==="divsRms" && source.value==="izhRms" && !band.value;
+    band.hidden=!!pressure().raw;
+    $("airNote").textContent=pressure().raw ? "BDF · Counts · 20 Hz · Unfiltered" :
+      pressure().hz===1 ? "Pa · Median of four sensors · 1 s RMS" : "Pa · Four-sensor beam · 20 Hz";
     $("charts").classList.toggle("noGuides",!guides());
     $("origin").style.cursor=event?"default":"crosshair";
     const visible=t=>lo<=t && t<=hi;
@@ -258,14 +268,19 @@
   $("reset").onclick=()=>{event=null;update(first,d.duration);};
   for(const button of events){
     const name=button.dataset.event;
-    button.title="Compare 20 seconds around the seismic and late pressure guides for "+name;
-    button.onclick=()=>{event=name;update(d.ground[name]-5,20);};
+    button.title="Compare 70 seconds around the seismic and late pressure guides for "+name;
+    button.onclick=()=>{event=name;update(d.ground[name]-45,70);};
   }
   $("rms").onchange=()=>{
-    ground.value=$("rms").checked?"divsRms":component;
+    if($("rms").checked) {
+      previous=[ground.value,source.value,band.value];
+      [ground.value,source.value,band.value]=["divsRms","izhRms",""];
+    } else {
+      [ground.value,source.value,band.value]=previous;
+    }
     update();
   };
-  ground.onchange=()=>{if(seismic().hz>1)component=ground.value;update();};
+  ground.onchange=source.onchange=band.onchange=()=>update();
   $("guides").onchange=()=>update();
   $("charts").addEventListener("keydown",e=>{
     if(e.target!==$("charts")||e.ctrlKey||e.metaKey||e.altKey)return;

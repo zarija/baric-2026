@@ -21,7 +21,7 @@
   <div class="toolbar">
     <div class="windows" role="group" aria-label="Time window">
       <button id="reset" aria-pressed="true">Full 30 min</button>
-      <span>20 s</span>
+      <span>70 s</span>
       <button data-event="A">A</button>
       <button data-event="B">B</button>
       <button data-event="B′">B′</button>
@@ -31,7 +31,7 @@
     </div>
     <div class="options">
       <label><input id="guides" type="checkbox" checked> Event markers</label>
-      <label><input id="rms" type="checkbox"> 1 s RMS</label>
+      <label><input id="rms" type="checkbox"> Figure 2 RMS</label>
     </div>
     <div class="zoom" role="group" aria-label="Pan and zoom">
       <button id="prev" title="Earlier" aria-label="Earlier">←</button>
@@ -73,7 +73,27 @@
     <div class="heading">
       <div>
         <h2>Gura Zlata <span>· Pressure · 214 km</span></h2>
-        <div class="note"><span>Pa · Median of four sensors · 1 s RMS</span><output id="airValue"></output></div>
+        <div class="note"><span id="airNote"></span><output id="airValue"></output></div>
+      </div>
+      <div>
+        <select id="airSource" aria-label="Gura Zlata measurement">
+          <optgroup label="Four-sensor beam">
+            <option value="early">B early alignment</option>
+            <option value="late" selected>B late alignment</option>
+          </optgroup>
+          <optgroup label="Unfiltered counts">
+            <option>IZH1</option>
+            <option>IZH2</option>
+            <option>IZH3</option>
+            <option>IZH4</option>
+          </optgroup>
+          <option value="izhRms">1 s RMS</option>
+        </select>
+        <select id="airBand" aria-label="Gura Zlata frequency band">
+          <option value="">0.15–5 Hz</option>
+          <option value="Low">0.15–0.6 Hz</option>
+          <option value="High">1–5 Hz</option>
+        </select>
       </div>
     </div>
     <canvas id="pressure" aria-label="Gura Zlata atmospheric pressure"></canvas>
@@ -90,12 +110,14 @@
 </section>
 <details>
   <summary>Data and controls</summary>
-  <p>The full view uses a shared clock (CET, UTC+1). Select an event to align two 20-second windows, each starting five seconds before its timing guide. The timestamps on the two axes differ in this view.</p>
-  <p>At Divčibare the letters mark estimated seismic arrivals. At Gura Zlata they mark the centers of the windows used to measure the later pressure pulses. Nearby peaks can occur at different times. For B, zoom out twice to see the earlier pressure pulse as well. B′ marks a seismic waveform match and a predicted pressure arrival.</p>
+  <p>The full view uses a shared clock (CET, UTC+1). Select an event to align two 70-second windows by the seismic arrival and the later pressure arrival. The timestamps on the two axes differ in this view.</p>
+  <p>At Gura Zlata the guides mark measurement window centers. Peaks can fall a few seconds away. Select D and switch between 0.15–0.6 Hz and 1–5 Hz to compare the early and late pulses. B′ has a predicted pressure arrival only.</p>
   <p>Drag on a trace to zoom both panels. Use the arrows to move, + and − to zoom and 0 for the full interval. Use the menu above the Divčibare trace to change its component or filter.</p>
   <p>Unfiltered traces preserve the original counts and baseline. The vertical scale adjusts to the visible interval. Each screen column retains the minimum and maximum in time order. Counts depend on the instrument.</p>
-  <p>The 1 s RMS control shows one-second root mean square amplitudes on logarithmic axes. Divčibare uses the vertical 1–9 Hz trace. The open triangle at A is tentative. Gura Zlata uses the median amplitude of four response-corrected pressure traces filtered at 0.15–5 Hz.</p>
-  <p>Ground motion excerpts and filtered traces from <a href="https://doi.org/10.13127/SD/FBBBTDTD6Q">MedNet Project Partner Institutions (1990), INGV</a>, via EarthScope, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pressure amplitudes calculated from <a href="https://doi.org/10.7914/SN/RO">Romanian Seismic Network</a> stations RO.IZH1–4 (NIEP), accessed through <a href="https://www.ceein.eu/index.php?opt=download">CEEIN</a>.</p>
+  <p>Choose IZH1–4 for the original Gura Zlata recordings. For pressure in pascals, each beam aligns and averages the four calibrated traces using delays measured at B’s early or late arrival. The alignment stays fixed across the record.</p>
+  <p>Figure 2 RMS shows one-second root mean square amplitudes on logarithmic axes. Divčibare uses the vertical 1–9 Hz trace. The open triangle at A is tentative. Gura Zlata uses the median of four sensors’ RMS amplitudes in the 0.15–5 Hz band.</p>
+  <p>Ground motion excerpts and filtered traces from <a href="https://doi.org/10.13127/SD/FBBBTDTD6Q">MedNet Project Partner Institutions (1990), INGV</a>, via EarthScope, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <p>Gura Zlata recordings and derived pressure traces from the <a href="https://doi.org/10.7914/SN/RO">Romanian Seismic Network</a>, National Institute for Earth Physics (NIEP), via <a href="https://www.ceein.eu/index.php?opt=download">CEEIN</a>. The excerpts cover 02:35–03:05 UTC on 12 December 2026, stations RO.IZH1–4, channel BDF.</p>
 </details>
 </main>
 </body>

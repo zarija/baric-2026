@@ -1,19 +1,21 @@
 # Barič waveforms
 
-Open `index.html` directly in a browser. The page needs `viewer.css`,
-`viewer.js` and `figure2.js` in the same directory. These four files work
-offline or on a static web host.
+[Open the viewer](https://zarija.github.io/baric-2026/) or open `index.html`
+offline with `viewer.css`, `viewer.js` and `figure2.js` in the same directory.
+Both use the same recordings and require no installation.
 
 ## Reading the records
 
 - **Divčibare** opens on the original vertical trace. Select the north–south
   or east–west component to see the other two channels. All three retain the
   signed instrument counts and sample times at 40 Hz.
-- **Gura Zlata** shows the median of four one-second RMS pressure measurements.
-  Run `make fetch` to download the individual 20 Hz recordings, listed in the
-  [data inventory](../data/README.md).
-- **1 s RMS** shows the one-second root mean square amplitudes from
-  Figure 2b–c. Clear the checkbox to restore your previous waveform at the
+- **Gura Zlata** opens on the four-sensor pressure waveform at 20 Hz, aligned
+  using B's late arrival. Choose **IZH1**, **IZH2**, **IZH3** or **IZH4**
+  for an individual unfiltered recording. The frequency menu applies to
+  calibrated pressure and RMS. Select **D** and compare the early and late
+  pulses at 0.15–0.6 Hz and 1–5 Hz.
+- **Figure 2 RMS** shows the one-second root mean square amplitudes from
+  Figure 2b–c. Clear the checkbox to restore your previous selections at the
   same zoom. The menu also offers filtered vertical traces, including the
   5–13 Hz band used to examine B′ in Figure S1. Clear **Event markers** to
   hide the timing guides.
@@ -22,17 +24,33 @@ offline or on a static web host.
 In the Fast Report, the clock in Figure 2c starts 11 minutes later than in 2b.
 
 Select A, B, B′, C, D or E to align the two traces by their timing guides.
-Each panel shows a different 20-second interval beginning five seconds before
-the guide, with its own local timestamps. The guides use seismic arrival estimates at
-Divčibare and the centers of the late pressure windows at Gura Zlata. The
-nearby RMS maxima marked in Figure 2 can differ from these times.
-For B, zoom out twice to see the earlier pressure pulse as well. The Gura Zlata
-guide for B′ is a prediction.
+Each panel spans 70 seconds, from 45 seconds before its guide to 25 seconds
+after, with its own local timestamps. The seismic guide at Divčibare lines up
+with the later pressure guide at Gura Zlata. Both pressure guides mark window
+centers, which can differ from the nearby RMS maxima. B′ has a predicted
+pressure arrival only.
 
 Drag across a trace to zoom and point or tap to read the nearest sample
 on each trace. At wide zoom, each screen column preserves the minimum and
 maximum in time order. With the chart focused, use + and − to zoom, the
 arrow keys to pan and 0 to reset.
+
+## Full-resolution pressure
+
+The [Romanian Seismic Network](https://doi.org/10.7914/SN/RO), operated by
+the National Institute for Earth Physics (NIEP), provides the recordings
+through [CEEIN](https://www.ceein.eu/index.php?opt=download). The viewer
+includes 02:35–03:05 UTC on 12 December 2026 from RO.IZH1–4, channel BDF.
+
+- **IZH1–4** each retain all 36,000 original signed samples in instrument counts.
+- **B early alignment** and **B late alignment** show signed pressure in Pa
+  at 20 Hz. Each beam time-aligns and averages the four calibrated traces.
+  As in Figure S3, we fit the delays separately for B's two arrivals at
+  1–5 Hz and use each alignment across the whole record and all three bands.
+  Choose the corresponding alignment when inspecting each pulse.
+- **1 s RMS** takes the median of the four sensors' one-second RMS amplitudes
+  after filtering each calibrated recording. The 0.15–5 Hz band reproduces
+  Figure 2c.
 
 ## Optional viewer export
 
@@ -45,8 +63,5 @@ run this command from the repository root.
 ```
 
 The export writes `web/figure2.js` with signed 32-bit integers for the
-original counts and 32-bit floats for processed values.
-
-Permission to redistribute individual pressure recordings remains unverified,
-so the page contains only their one-second median. Only the four static files
-listed above are needed for the public site.
+original counts and 32-bit floats for processed values. The analysis uses
+the [full provider files](../data/README.md) independently of these excerpts.

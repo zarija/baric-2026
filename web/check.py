@@ -5,7 +5,11 @@ import json
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent
-GROUND = {"BHZ", "BHN", "BHE", "divs", "high", "divsRms", "highRms"}
+DIVS = {"BHZ", "BHN", "BHE"}
+IZH = {"IZH1", "IZH2", "IZH3", "IZH4"}
+BANDS = ("", "Low", "High")
+BEAMS = {kind + band for kind in ("early", "late") for band in BANDS}
+RMS = {"divsRms", "highRms"} | {"izhRms" + band for band in BANDS}
 
 
 def payload(path):
@@ -17,19 +21,28 @@ def payload(path):
     return json.JSONDecoder().raw_decode(text, text.index(marker) + len(marker))[0]
 
 
-def check():
-    public = payload(WEB / "figure2.js")
-    shown = public.pop("samples")
-    if set(shown) != GROUND | {"izhRms"}:
-        raise ValueError("Unexpected public viewer channels")
-    pressure = shown["izhRms"]
-    rms = base64.b64decode(pressure["data"], validate=True)
-    if pressure["hz"] != 1 or pressure.get("raw") or len(rms) != 4 * public["duration"]:
-        raise ValueError("The public viewer may include only aggregated pressure")
+def validate(public):
     if (public["start"], public["duration"]) != (12_900, 1_800):
         raise ValueError("Expected 03:35 to 04:05 CET")
-    print("Verified the public viewer channels.")
+    shown = public["samples"]
+    if set(shown) != DIVS | IZH | BEAMS | RMS | {"divs", "high"}:
+        raise ValueError("Unexpected viewer channels")
+    for name, trace in shown.items():
+        hz = 1 if name in RMS else 20 if name in IZH | BEAMS else 40
+        if trace["hz"] != hz or trace.get("raw", False) != (name in DIVS | IZH):
+            raise ValueError(f"Unexpected rate or sample format for {name}")
+        data = base64.b64decode(trace["data"], validate=True)
+        if len(data) != 4 * hz * public["duration"]:
+            raise ValueError(f"Expected 30 minutes of samples for {name}")
+        # RMS times are bin centers. DIVS starts slightly after the whole second.
+        start = public["start"] + (0.5 if name in RMS else 0)
+        if name in IZH | BEAMS or name.startswith("izhRms"):
+            if trace["start"] != start:
+                raise ValueError(f"Unexpected Gura Zlata clock for {name}")
+        elif not start <= trace["start"] < start + 1 / 40:
+            raise ValueError(f"Unexpected Divčibare clock for {name}")
 
 
 if __name__ == "__main__":
-    check()
+    validate(payload(WEB / "figure2.js"))
+    print("Verified 30 minutes of Divčibare and Gura Zlata viewer data.")

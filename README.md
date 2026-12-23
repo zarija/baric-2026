@@ -14,10 +14,12 @@ through the air and shook the ground again about 57 seconds later.
 
 ## Explore the data
 
-In the viewer, select **1 s RMS** to compare the Divčibare and Gura Zlata
-records with panels (b) and (c) of Figure 2. For offline use, download the
-repository and open `web/index.html` in a browser. The [viewer guide](web/README.md)
-explains the channels and controls.
+The [viewer](https://zarija.github.io/baric-2026/) includes 30 minutes of
+ground motion at Divčibare (40 Hz) and pressure at Gura Zlata (20 Hz).
+Choose **IZH1–4** for individual sensor recordings or **Figure 2 RMS** for
+the one-second amplitudes in the paper. To compare the two pressure pulses,
+select **D** and switch between 0.15–0.6 Hz and 1–5 Hz.
+For [offline use](web/README.md), open `web/index.html` in a browser.
 
 The last two columns of the event table, `percent_B` and `TNT_t`, give the
 rounded estimates in Table 1. The minimum and maximum columns show sensitivity
@@ -39,8 +41,8 @@ The download (about 243 MB) took about 10 minutes in our test. If interrupted,
 rerun `make fetch`. It checks existing files and requests only missing ones.
 If a file fails its size or checksum test, move it aside before retrying.
 
-The files come directly from Croatian, Hungarian, Romanian and Austrian
-networks because we could not confirm redistribution rights. See the
+The full recordings and responses come directly from Croatian, Hungarian,
+Romanian and Austrian networks. See the
 [input notes](data/README.md) for sources, licenses and attribution.
 
 ### Optional offline checks
