@@ -25,7 +25,9 @@ jobs:
         run: |
           python3 -B web/check.py
           mkdir _site
-          cp web/index.html web/viewer.css web/figure2.js web/viewer.js _site/
+          cp web/viewer.css web/figure2.js web/viewer.js _site/
+          # Give each deployment fresh asset URLs so cached scripts match the page.
+          sed -E "s/\.(css|js)\"/.\1?v=$GITHUB_SHA\"/g" web/index.html > _site/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
