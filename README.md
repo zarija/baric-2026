@@ -10,13 +10,14 @@ A single explosion can shake the ground twice. At Avala, seismic waves
 traveling through rock arrived first. The slower pressure wave traveled
 through the air and shook the ground again about 57 seconds later.
 
-**[Explore the recordings](web/README.md)** · **[View the event table](results/events.csv)** · **[Get the data](#get-the-data)** · **[Reproduce the results](#reproduce-the-study)**
+**[Explore the recordings](https://zarija.github.io/baric-2026/)** · **[View the event table](results/events.csv)** · **[Get the data](#get-the-data)** · **[Reproduce the results](#reproduce-the-study)**
 
 ## Explore the data
 
-To use the [waveform viewer](web/README.md) offline, download the repository
-and open `web/index.html` in a browser. Select **1 s RMS** to compare the
-Divčibare and Gura Zlata records with panels (b) and (c) of Figure 2.
+In the viewer, select **1 s RMS** to compare the Divčibare and Gura Zlata
+records with panels (b) and (c) of Figure 2. For offline use, download the
+repository and open `web/index.html` in a browser. The [viewer guide](web/README.md)
+explains the channels and controls.
 
 The last two columns of the event table, `percent_B` and `TNT_t`, give the
 rounded estimates in Table 1. The minimum and maximum columns show sensitivity
