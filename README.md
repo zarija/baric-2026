@@ -1,0 +1,79 @@
+# Reconstructing the 2026 explosion sequence at Barič (Serbia) from public seismic and infrasound records
+
+We identify **five distinct explosive events and a likely sixth** at the
+Prva Iskra factory in Barič, near Belgrade, on 12 December 2026. We use public
+seismic and infrasound records to estimate the timing, relative locations
+and blast yields of these events.
+
+Five events can explain the ten prominent peaks on the Avala seismogram.
+A single explosion can shake the ground twice. At Avala, seismic waves
+traveling through rock arrived first. The slower pressure wave traveled
+through the air and shook the ground again about 57 seconds later.
+
+**[Explore the recordings](web/README.md)** · **[View the event table](results/events.csv)** · **[Get the data](#get-the-data)** · **[Reproduce the results](#reproduce-the-study)**
+
+## Explore the data
+
+To use the [waveform viewer](web/README.md) offline, download the repository
+and open `web/index.html` in a browser. Select **1 s RMS** to compare the
+Divčibare and Gura Zlata records with panels (b) and (c) of Figure 2.
+
+The last two columns of the event table, `percent_B` and `TNT_t`, give the
+rounded estimates in Table 1. The minimum and maximum columns show sensitivity
+to selected analysis choices. They are not confidence limits. The locations
+do not identify individual buildings, and the TNT equivalents describe blast
+strength. The actual mass of material remains unknown.
+
+## Get the data
+
+The repository includes 66 inputs. Run the following command **once**
+from the repository root to download the remaining 213 files. This step
+requires only Make and Python 3.9 or later.
+
+```sh
+make fetch
+```
+
+The download (about 243 MB) took about 10 minutes in our test. If interrupted,
+rerun `make fetch`. It checks existing files and requests only missing ones.
+If a file fails its size or checksum test, move it aside before retrying.
+
+The files come directly from Croatian, Hungarian, Romanian and Austrian
+networks because we could not confirm redistribution rights. See the
+[input notes](data/README.md) for sources, licenses and attribution.
+
+### Optional offline checks
+
+- `make check-bundled` verifies the bundled inputs, six result tables and viewer.
+- `python3 -B analysis/fetch.py --list` lists missing files and their download URLs.
+
+## Reproduce the study
+
+### Install the analysis packages once
+
+We tested the analysis with Python 3.11 on macOS (arm64). The Makefile
+uses the local environment automatically.
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+### Run or repeat the analysis
+
+After [downloading the data](#get-the-data) and installing the packages,
+use the same command for the first run and after any code changes.
+
+```sh
+make
+```
+
+Each run works offline and takes a few minutes. `make` (equivalent to
+`make verify`) verifies all 279 required inputs, regenerates the CSV tables
+in `results/` and all six PDFs in `figures/`, then checks the results against
+the paper.
+
+For numerical results alone, run `make results`. If you only changed the
+plotting code, run `.venv/bin/python -B run.py figures` to reuse the existing
+tables. The [analysis guide](analysis/README.md) connects each figure and
+table in the Fast Report and its supplement to the code that produces it.

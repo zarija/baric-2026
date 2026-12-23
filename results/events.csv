@@ -1,0 +1,7 @@
+event,origin_CET,elapsed_from_A_s,status,relative_to_B,percent_B_min,percent_B_max,TNT_min_t,TNT_max_t,percent_B,TNT_t
+A,03:37:27,0,Established,0.10 km NNE (tentative),2,3,6,10,3,8
+B,03:40:38,191,Established,Reference,100,100,240,320,100,300
+B′,03:41:32,245,Likely,Near B (offset unresolved),2,4,5,13,3,8
+C,03:42:21,294,Established,0.56 km W,6,9,14,28,7,20
+D,03:44:23,417,Established,0.50 km W,4,8,10,26,6,20
+E,03:51:25,839,Established,0.16 km NE,13,15,30,47,14,40

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Barič waveforms</title>
+<link rel="stylesheet" href="viewer.css">
+<script defer src="figure2.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Barič waveforms</h1>
+  <p>12 December 2026 · Local time (CET)</p>
+</header>
+<noscript>Enable JavaScript to view the recordings.</noscript>
+<p id="missing" hidden>Keep <code>figure2.js</code> in the same folder as <code>index.html</code> to load the recordings.</p>
+<section id="viewer" aria-label="Ground motion and atmospheric pressure">
+  <div class="toolbar">
+    <div class="windows" role="group" aria-label="Time window">
+      <button id="reset" aria-pressed="true">Full 30 min</button>
+      <span>20 s</span>
+      <button data-event="A">A</button>
+      <button data-event="B">B</button>
+      <button data-event="B′">B′</button>
+      <button data-event="C">C</button>
+      <button data-event="D">D</button>
+      <button data-event="E">E</button>
+    </div>
+    <div class="options">
+      <label><input id="guides" type="checkbox" checked> Event markers</label>
+      <label><input id="rms" type="checkbox"> 1 s RMS</label>
+    </div>
+    <div class="zoom" role="group" aria-label="Pan and zoom">
+      <button id="prev" title="Earlier" aria-label="Earlier">←</button>
+      <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="next" title="Later" aria-label="Later">→</button>
+    </div>
+  </div>
+  <div id="charts" tabindex="0" aria-label="Use plus and minus to zoom, arrow keys to pan, 0 to reset.">
+    <div id="timeline">
+      <div class="heading">
+        <h2>Barič <span>· Estimated origin times</span></h2>
+        <span class="key"><b>◇</b> B′ · Likely sixth event</span>
+      </div>
+      <canvas id="origin" aria-label="Estimated times of the events at Barič"></canvas>
+    </div>
+    <div class="heading">
+      <div>
+        <h2>Divčibare <span>· Ground motion · 66 km</span></h2>
+        <div class="note"><span id="groundNote"></span><output id="groundValue"></output></div>
+      </div>
+      <select id="groundTrace" aria-label="Divčibare channel and processing">
+        <optgroup label="Unfiltered counts">
+          <option value="BHZ">Vertical · BHZ</option>
+          <option value="BHN">N–S · BHN</option>
+          <option value="BHE">E–W · BHE</option>
+        </optgroup>
+        <optgroup label="Filtered vertical waveform">
+          <option value="divs">BHZ · 1–9 Hz</option>
+          <option value="high">BHZ · 5–13 Hz</option>
+        </optgroup>
+        <optgroup label="One-second amplitudes">
+          <option value="divsRms">1–9 Hz · RMS</option>
+          <option value="highRms">5–13 Hz · RMS</option>
+        </optgroup>
+      </select>
+    </div>
+    <canvas id="seismic" aria-label="Divčibare ground motion"></canvas>
+    <div class="heading">
+      <div>
+        <h2>Gura Zlata <span>· Pressure · 214 km</span></h2>
+        <div class="note"><span>Pa · Median of four sensors · 1 s RMS</span><output id="airValue"></output></div>
+      </div>
+    </div>
+    <canvas id="pressure" aria-label="Gura Zlata atmospheric pressure"></canvas>
+    <div class="legend">
+      <span id="originKey">Origin of B</span>
+      <span id="primeKey"><b>◇</b> B′ predicted at Gura Zlata</span>
+      <span id="triangleKey" hidden>▾ Possible airwaves at Divčibare</span>
+    </div>
+  </div>
+  <div class="status">
+    <span id="range" aria-live="polite"></span>
+    <span>Drag to zoom · Point or tap to read a sample</span>
+  </div>
+</section>
+<details>
+  <summary>Data and controls</summary>
+  <p>The full view uses a shared clock (CET, UTC+1). Select an event to align two 20-second windows, each starting five seconds before its timing guide. The timestamps on the two axes differ in this view.</p>
+  <p>At Divčibare the letters mark estimated seismic arrivals. At Gura Zlata they mark the centers of the windows used to measure the later pressure pulses. Nearby peaks can occur at different times. For B, zoom out twice to see the earlier pressure pulse as well. B′ marks a seismic waveform match and a predicted pressure arrival.</p>
+  <p>Drag on a trace to zoom both panels. Use the arrows to move, + and − to zoom and 0 for the full interval. Use the menu above the Divčibare trace to change its component or filter.</p>
+  <p>Unfiltered traces preserve the original counts and baseline. The vertical scale adjusts to the visible interval. Each screen column retains the minimum and maximum in time order. Counts depend on the instrument.</p>
+  <p>The 1 s RMS control shows one-second root mean square amplitudes on logarithmic axes. Divčibare uses the vertical 1–9 Hz trace. The open triangle at A is tentative. Gura Zlata uses the median amplitude of four response-corrected pressure traces filtered at 0.15–5 Hz.</p>
+  <p>Ground motion excerpts and filtered traces from <a href="https://doi.org/10.13127/SD/FBBBTDTD6Q">MedNet Project Partner Institutions (1990), INGV</a>, via EarthScope, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pressure amplitudes calculated from <a href="https://doi.org/10.7914/SN/RO">Romanian Seismic Network</a> stations RO.IZH1–4 (NIEP), accessed through <a href="https://www.ceein.eu/index.php?opt=download">CEEIN</a>.</p>
+</details>
+</main>
+</body>
+</html>

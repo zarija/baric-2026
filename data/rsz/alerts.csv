@@ -1,0 +1,5 @@
+alert,type,origin_utc,M,lat,lon,solution_depth_km,rms_s,source
+sss2026ygnt,M,02:37:26.7,1.9,44.66,20.20,5,0.69,https://www.seismo.gov.rs/Alerts/sss2026ygnt_info.html
+sss2026ygnw,M,02:40:37.3,3.2,44.68,20.18,0,0.92,https://www.seismo.gov.rs/Alerts/sss2026ygnw_info.html
+sss2026ygoa,M,02:44:20.2,2.5,44.80,19.94,0,0.82,https://www.seismo.gov.rs/Alerts/sss2026ygoa_info.html
+sss2026ygof,A,02:51:25.5,2.6,44.68,20.21,9,0.92,https://www.seismo.gov.rs/Alerts/sss2026ygof_info.html

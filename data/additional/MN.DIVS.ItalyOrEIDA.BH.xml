@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FDSNStationXML xmlns:ingv="https://raw.githubusercontent.com/FDSN/StationXML/master/fdsn-station.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.fdsn.org/xml/station/1" schemaVersion="1.2" xsi:schemaLocation="http://www.fdsn.org/xml/station/1 http://www.fdsn.org/xml/station/fdsn-station-1.2.xsd"><Source>eXistDB</Source><Sender>INGV-ONT</Sender><Module>INGV-ONT WEB SERVICE: fdsnws-station | version: 1.1.64</Module><ModuleURI>/exist/apps/fdsn-station/fdsnws/station/1/query?network=MN&amp;station=DIVS&amp;starttime=2026-12-12T02:32:00&amp;endtime=2026-12-12T03:13:00&amp;channel=BH%3F&amp;level=response</ModuleURI><Created>2026-12-15T21:35:44.632</Created><Network code="MN" startDate="1988-01-01T00:00:00" restrictedStatus="open"><Description>Mediterranean Very Broadband Seismographic Network</Description><Identifier type="DOI">10.13127/sd/fbbbtdtd6q</Identifier><TotalNumberStations>34</TotalNumberStations><SelectedNumberStations>1</SelectedNumberStations><Station code="DIVS" startDate="2005-07-14T00:00:00" restrictedStatus="open"><Latitude>44.0981</Latitude><Longitude>19.9917</Longitude><Elevation>1000</Elevation><Site> <Name>Divcibare, Serbia</Name> </Site><CreationDate>2005-07-14T00:00:00</CreationDate><TotalNumberChannels>27</TotalNumberChannels><SelectedNumberChannels>3</SelectedNumberChannels><Channel code="BHZ" startDate="2022-04-08T00:00:00" restrictedStatus="open" locationCode="">
+ 				<Latitude>44.0981</Latitude>
+ 				<Longitude>19.9917</Longitude>
+ 				<Elevation>1000</Elevation>
+ 				<Depth>3</Depth>
+ 				<Azimuth>0</Azimuth>
+ 				<Dip>-90</Dip>
+ 				<SampleRate>20</SampleRate>
+ 				<ClockDrift>0</ClockDrift>
+ 				<Sensor>
+ 					<Description>Streckeisen_STS-1_LP360_SG2400_STgroundVel</Description>
+ 				</Sensor>
+ 				<DataLogger>
+ 					<Description>Quanterra_Q330HR_PG1_FR20_ADHR_LRbelow100_DENone</Description>
+ 				</DataLogger>
+ 				<Response xsi:schemaLocation="http://www.fdsn.org/xml/station/1">
+ 					<InstrumentSensitivity>
+ 						<Value>+4.16404E+09</Value>
+ 						<Frequency>4.2486111</Frequency>
+ 						<InputUnits>
+ 							<Name>m/s</Name>
+ 							<Description>Velocity in Meters Per Second</Description>
+ 						</InputUnits>
+ 						<OutputUnits>
+ 							<Name>count</Name>
+ 							
+ 						</OutputUnits>
+ 					</InstrumentSensitivity>
+ 					<Stage number="1" resourceId="NRL:AnaPAZ_IUmPs_NZ2_NP4_PH7d8e0f3_AN3948.58_FN0.02::NRL:Gain_SG2400_FN0.02">
+ 						<PolesZeros>
+ 							<InputUnits>
+ 								<Name>m/s</Name>
+ 								<Description>Velocity in Meters Per Second</Description>
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>V</Name>
+ 								
+ 							</OutputUnits>
+ 							<PzTransferFunctionType>LAPLACE (RADIANS/SECOND)</PzTransferFunctionType>
+ 							<NormalizationFactor>3948.58</NormalizationFactor>
+ 							<NormalizationFrequency>0.02</NormalizationFrequency>
+ 							<Zero number="0">
+ 								<Real>0</Real>
+ 								<Imaginary>0</Imaginary>
+ 							</Zero>
+ 							<Zero number="1">
+ 								<Real>0</Real>
+ 								<Imaginary>0</Imaginary>
+ 							</Zero>
+ 							<Pole number="0">
+ 								<Real>-0.01234</Real>
+ 								<Imaginary>-0.01234</Imaginary>
+ 							</Pole>
+ 							<Pole number="1">
+ 								<Real>-0.01234</Real>
+ 								<Imaginary>0.01234</Imaginary>
+ 							</Pole>
+ 							<Pole number="2">
+ 								<Real>-39.18</Real>
+ 								<Imaginary>-49.12</Imaginary>
+ 							</Pole>
+ 							<Pole number="3">
+ 								<Real>-39.18</Real>
+ 								<Imaginary>49.12</Imaginary>
+ 							</Pole>
+ 						</PolesZeros>
+ 						<StageGain>
+ 							<Value>2400</Value>
+ 							<Frequency>0.02</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 					<Stage number="2" resourceId="NRL:AnaPAZ_IUV_NZ0_NP0_PHd41d8cd_AN1_FN1::NRL:Gain_SG1_FN1">
+ 						<PolesZeros>
+ 							<InputUnits>
+ 								<Name>V</Name>
+ 								<Description>Volt</Description>
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>V</Name>
+ 								<Description>Volt</Description>
+ 							</OutputUnits>
+ 							<PzTransferFunctionType>LAPLACE (RADIANS/SECOND)</PzTransferFunctionType>
+ 							<NormalizationFactor>1</NormalizationFactor>
+ 							<NormalizationFrequency>1</NormalizationFrequency>
+ 						</PolesZeros>
+ 						<StageGain>
+ 							<Value>1</Value>
+ 							<Frequency>1</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 					<Stage number="3" resourceId="NRL:ADC_SF1.67772ep06_IR20_ED0">
+ 						<Coefficients>
+ 							<InputUnits>
+ 								<Name>V</Name>
+ 								<Description>Volt</Description>
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>count</Name>
+ 								
+ 							</OutputUnits>
+ 							<CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+ 							<Numerator number="0">1.000000e+00</Numerator>
+ 						</Coefficients>
+ 						<Decimation>
+ 							<InputSampleRate>20</InputSampleRate>
+ 							<Factor>1</Factor>
+ 							<Offset>0</Offset>
+ 							<Delay>0</Delay>
+ 							<Correction>0</Correction>
+ 						</Decimation>
+ 						<StageGain>
+ 							<Value>1.67772e+06</Value>
+ 							<Frequency>0</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 					<Stage number="4" resourceId="NRL:Dec_IR20_OR20_NS1-DC67-1_NH338059b">
+ 						<Coefficients>
+ 							<InputUnits>
+ 								<Name>count</Name>
+ 								
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>count</Name>
+ 								
+ 							</OutputUnits>
+ 							<CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+ 							<Numerator number="0">-5.615753e-17</Numerator>
+ 							<Numerator number="1">6.623602e-12</Numerator>
+ 							<Numerator number="2">3.057450e-11</Numerator>
+ 							<Numerator number="3">-8.216988e-10</Numerator>
+ 							<Numerator number="4">8.093371e-09</Numerator>
+ 							<Numerator number="5">-3.213791e-07</Numerator>
+ 							<Numerator number="6">1.406786e-06</Numerator>
+ 							<Numerator number="7">-9.740617e-07</Numerator>
+ 							<Numerator number="8">3.804389e-07</Numerator>
+ 							<Numerator number="9">1.473952e-06</Numerator>
+ 							<Numerator number="10">-1.838662e-06</Numerator>
+ 							<Numerator number="11">1.156178e-05</Numerator>
+ 							<Numerator number="12">-3.690158e-05</Numerator>
+ 							<Numerator number="13">-5.543813e-04</Numerator>
+ 							<Numerator number="14">4.243090e-04</Numerator>
+ 							<Numerator number="15">-3.109297e-04</Numerator>
+ 							<Numerator number="16">-1.258860e-04</Numerator>
+ 							<Numerator number="17">9.440619e-04</Numerator>
+ 							<Numerator number="18">-2.100400e-03</Numerator>
+ 							<Numerator number="19">3.400575e-03</Numerator>
+ 							<Numerator number="20">-4.484131e-03</Numerator>
+ 							<Numerator number="21">4.863760e-03</Numerator>
+ 							<Numerator number="22">-4.000111e-03</Numerator>
+ 							<Numerator number="23">1.432487e-03</Numerator>
+ 							<Numerator number="24">3.070558e-03</Numerator>
+ 							<Numerator number="25">-9.355693e-03</Numerator>
+ 							<Numerator number="26">1.675915e-02</Numerator>
+ 							<Numerator number="27">-2.385188e-02</Numerator>
+ 							<Numerator number="28">2.965456e-02</Numerator>
+ 							<Numerator number="29">-3.449008e-02</Numerator>
+ 							<Numerator number="30">2.880703e-02</Numerator>
+ 							<Numerator number="31">-1.587449e-02</Numerator>
+ 							<Numerator number="32">-1.102368e-02</Numerator>
+ 							<Numerator number="33">6.069288e-02</Numerator>
+ 							<Numerator number="34">-1.678707e-01</Numerator>
+ 							<Numerator number="35">6.730037e-01</Numerator>
+ 							<Numerator number="36">5.809668e-01</Numerator>
+ 							<Numerator number="37">-1.857361e-01</Numerator>
+ 							<Numerator number="38">8.478999e-02</Numerator>
+ 							<Numerator number="39">-3.299686e-02</Numerator>
+ 							<Numerator number="40">1.727490e-03</Numerator>
+ 							<Numerator number="41">1.617753e-02</Numerator>
+ 							<Numerator number="42">-2.692098e-02</Numerator>
+ 							<Numerator number="43">2.631203e-02</Numerator>
+ 							<Numerator number="44">-2.377713e-02</Numerator>
+ 							<Numerator number="45">1.857797e-02</Numerator>
+ 							<Numerator number="46">-1.221257e-02</Numerator>
+ 							<Numerator number="47">6.142199e-03</Numerator>
+ 							<Numerator number="48">-1.271813e-03</Numerator>
+ 							<Numerator number="49">-1.981425e-03</Numerator>
+ 							<Numerator number="50">3.615483e-03</Numerator>
+ 							<Numerator number="51">-3.920261e-03</Numerator>
+ 							<Numerator number="52">3.338360e-03</Numerator>
+ 							<Numerator number="53">-2.330047e-03</Numerator>
+ 							<Numerator number="54">1.281130e-03</Numerator>
+ 							<Numerator number="55">-4.412842e-04</Numerator>
+ 							<Numerator number="56">-8.315378e-05</Numerator>
+ 							<Numerator number="57">2.912945e-04</Numerator>
+ 							<Numerator number="58">-5.351186e-04</Numerator>
+ 							<Numerator number="59">-5.453063e-06</Numerator>
+ 							<Numerator number="60">6.384399e-06</Numerator>
+ 							<Numerator number="61">-2.543027e-06</Numerator>
+ 							<Numerator number="62">2.153831e-06</Numerator>
+ 							<Numerator number="63">-3.962259e-08</Numerator>
+ 							<Numerator number="64">-4.023585e-07</Numerator>
+ 							<Numerator number="65">1.132534e-06</Numerator>
+ 							<Numerator number="66">-2.578671e-07</Numerator>
+ 						</Coefficients>
+ 						<Decimation>
+ 							<InputSampleRate>20</InputSampleRate>
+ 							<Factor>1</Factor>
+ 							<Offset>0</Offset>
+ 							<Delay>1.65</Delay>
+ 							<Correction>1.65</Correction>
+ 						</Decimation>
+ 						<StageGain>
+ 							<Value>1</Value>
+ 							<Frequency>0</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 				</Response>
+ 			</Channel><Channel code="BHN" startDate="2022-04-08T00:00:00" restrictedStatus="open" locationCode="">
+ 				<Latitude>44.0981</Latitude>
+ 				<Longitude>19.9917</Longitude>
+ 				<Elevation>1000</Elevation>
+ 				<Depth>3</Depth>
+ 				<Azimuth>0</Azimuth>
+ 				<Dip>0</Dip>
+ 				<SampleRate>20</SampleRate>
+ 				<ClockDrift>0</ClockDrift>
+ 				<Sensor>
+ 					<Description>Streckeisen_STS-1_LP360_SG2400_STgroundVel</Description>
+ 				</Sensor>
+ 				<DataLogger>
+ 					<Description>Quanterra_Q330HR_PG1_FR20_ADHR_LRbelow100_DENone</Description>
+ 				</DataLogger>
+ 				<Response xsi:schemaLocation="http://www.fdsn.org/xml/station/1">
+ 					<InstrumentSensitivity>
+ 						<Value>+4.16404E+09</Value>
+ 						<Frequency>4.2486111</Frequency>
+ 						<InputUnits>
+ 							<Name>m/s</Name>
+ 							<Description>Velocity in Meters Per Second</Description>
+ 						</InputUnits>
+ 						<OutputUnits>
+ 							<Name>count</Name>
+ 							
+ 						</OutputUnits>
+ 					</InstrumentSensitivity>
+ 					<Stage number="1" resourceId="NRL:AnaPAZ_IUmPs_NZ2_NP4_PH7d8e0f3_AN3948.58_FN0.02::NRL:Gain_SG2400_FN0.02">
+ 						<PolesZeros>
+ 							<InputUnits>
+ 								<Name>m/s</Name>
+ 								<Description>Velocity in Meters Per Second</Description>
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>V</Name>
+ 								
+ 							</OutputUnits>
+ 							<PzTransferFunctionType>LAPLACE (RADIANS/SECOND)</PzTransferFunctionType>
+ 							<NormalizationFactor>3948.58</NormalizationFactor>
+ 							<NormalizationFrequency>0.02</NormalizationFrequency>
+ 							<Zero number="0">
+ 								<Real>0</Real>
+ 								<Imaginary>0</Imaginary>
+ 							</Zero>
+ 							<Zero number="1">
+ 								<Real>0</Real>
+ 								<Imaginary>0</Imaginary>
+ 							</Zero>
+ 							<Pole number="0">
+ 								<Real>-0.01234</Real>
+ 								<Imaginary>-0.01234</Imaginary>
+ 							</Pole>
+ 							<Pole number="1">
+ 								<Real>-0.01234</Real>
+ 								<Imaginary>0.01234</Imaginary>
+ 							</Pole>
+ 							<Pole number="2">
+ 								<Real>-39.18</Real>
+ 								<Imaginary>-49.12</Imaginary>
+ 							</Pole>
+ 							<Pole number="3">
+ 								<Real>-39.18</Real>
+ 								<Imaginary>49.12</Imaginary>
+ 							</Pole>
+ 						</PolesZeros>
+ 						<StageGain>
+ 							<Value>2400</Value>
+ 							<Frequency>0.02</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 					<Stage number="2" resourceId="NRL:AnaPAZ_IUV_NZ0_NP0_PHd41d8cd_AN1_FN1::NRL:Gain_SG1_FN1">
+ 						<PolesZeros>
+ 							<InputUnits>
+ 								<Name>V</Name>
+ 								<Description>Volt</Description>
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>V</Name>
+ 								<Description>Volt</Description>
+ 							</OutputUnits>
+ 							<PzTransferFunctionType>LAPLACE (RADIANS/SECOND)</PzTransferFunctionType>
+ 							<NormalizationFactor>1</NormalizationFactor>
+ 							<NormalizationFrequency>1</NormalizationFrequency>
+ 						</PolesZeros>
+ 						<StageGain>
+ 							<Value>1</Value>
+ 							<Frequency>1</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 					<Stage number="3" resourceId="NRL:ADC_SF1.67772ep06_IR20_ED0">
+ 						<Coefficients>
+ 							<InputUnits>
+ 								<Name>V</Name>
+ 								<Description>Volt</Description>
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>count</Name>
+ 								
+ 							</OutputUnits>
+ 							<CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+ 							<Numerator number="0">1.000000e+00</Numerator>
+ 						</Coefficients>
+ 						<Decimation>
+ 							<InputSampleRate>20</InputSampleRate>
+ 							<Factor>1</Factor>
+ 							<Offset>0</Offset>
+ 							<Delay>0</Delay>
+ 							<Correction>0</Correction>
+ 						</Decimation>
+ 						<StageGain>
+ 							<Value>1.67772e+06</Value>
+ 							<Frequency>0</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 					<Stage number="4" resourceId="NRL:Dec_IR20_OR20_NS1-DC67-1_NH338059b">
+ 						<Coefficients>
+ 							<InputUnits>
+ 								<Name>count</Name>
+ 								
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>count</Name>
+ 								
+ 							</OutputUnits>
+ 							<CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+ 							<Numerator number="0">-5.615753e-17</Numerator>
+ 							<Numerator number="1">6.623602e-12</Numerator>
+ 							<Numerator number="2">3.057450e-11</Numerator>
+ 							<Numerator number="3">-8.216988e-10</Numerator>
+ 							<Numerator number="4">8.093371e-09</Numerator>
+ 							<Numerator number="5">-3.213791e-07</Numerator>
+ 							<Numerator number="6">1.406786e-06</Numerator>
+ 							<Numerator number="7">-9.740617e-07</Numerator>
+ 							<Numerator number="8">3.804389e-07</Numerator>
+ 							<Numerator number="9">1.473952e-06</Numerator>
+ 							<Numerator number="10">-1.838662e-06</Numerator>
+ 							<Numerator number="11">1.156178e-05</Numerator>
+ 							<Numerator number="12">-3.690158e-05</Numerator>
+ 							<Numerator number="13">-5.543813e-04</Numerator>
+ 							<Numerator number="14">4.243090e-04</Numerator>
+ 							<Numerator number="15">-3.109297e-04</Numerator>
+ 							<Numerator number="16">-1.258860e-04</Numerator>
+ 							<Numerator number="17">9.440619e-04</Numerator>
+ 							<Numerator number="18">-2.100400e-03</Numerator>
+ 							<Numerator number="19">3.400575e-03</Numerator>
+ 							<Numerator number="20">-4.484131e-03</Numerator>
+ 							<Numerator number="21">4.863760e-03</Numerator>
+ 							<Numerator number="22">-4.000111e-03</Numerator>
+ 							<Numerator number="23">1.432487e-03</Numerator>
+ 							<Numerator number="24">3.070558e-03</Numerator>
+ 							<Numerator number="25">-9.355693e-03</Numerator>
+ 							<Numerator number="26">1.675915e-02</Numerator>
+ 							<Numerator number="27">-2.385188e-02</Numerator>
+ 							<Numerator number="28">2.965456e-02</Numerator>
+ 							<Numerator number="29">-3.449008e-02</Numerator>
+ 							<Numerator number="30">2.880703e-02</Numerator>
+ 							<Numerator number="31">-1.587449e-02</Numerator>
+ 							<Numerator number="32">-1.102368e-02</Numerator>
+ 							<Numerator number="33">6.069288e-02</Numerator>
+ 							<Numerator number="34">-1.678707e-01</Numerator>
+ 							<Numerator number="35">6.730037e-01</Numerator>
+ 							<Numerator number="36">5.809668e-01</Numerator>
+ 							<Numerator number="37">-1.857361e-01</Numerator>
+ 							<Numerator number="38">8.478999e-02</Numerator>
+ 							<Numerator number="39">-3.299686e-02</Numerator>
+ 							<Numerator number="40">1.727490e-03</Numerator>
+ 							<Numerator number="41">1.617753e-02</Numerator>
+ 							<Numerator number="42">-2.692098e-02</Numerator>
+ 							<Numerator number="43">2.631203e-02</Numerator>
+ 							<Numerator number="44">-2.377713e-02</Numerator>
+ 							<Numerator number="45">1.857797e-02</Numerator>
+ 							<Numerator number="46">-1.221257e-02</Numerator>
+ 							<Numerator number="47">6.142199e-03</Numerator>
+ 							<Numerator number="48">-1.271813e-03</Numerator>
+ 							<Numerator number="49">-1.981425e-03</Numerator>
+ 							<Numerator number="50">3.615483e-03</Numerator>
+ 							<Numerator number="51">-3.920261e-03</Numerator>
+ 							<Numerator number="52">3.338360e-03</Numerator>
+ 							<Numerator number="53">-2.330047e-03</Numerator>
+ 							<Numerator number="54">1.281130e-03</Numerator>
+ 							<Numerator number="55">-4.412842e-04</Numerator>
+ 							<Numerator number="56">-8.315378e-05</Numerator>
+ 							<Numerator number="57">2.912945e-04</Numerator>
+ 							<Numerator number="58">-5.351186e-04</Numerator>
+ 							<Numerator number="59">-5.453063e-06</Numerator>
+ 							<Numerator number="60">6.384399e-06</Numerator>
+ 							<Numerator number="61">-2.543027e-06</Numerator>
+ 							<Numerator number="62">2.153831e-06</Numerator>
+ 							<Numerator number="63">-3.962259e-08</Numerator>
+ 							<Numerator number="64">-4.023585e-07</Numerator>
+ 							<Numerator number="65">1.132534e-06</Numerator>
+ 							<Numerator number="66">-2.578671e-07</Numerator>
+ 						</Coefficients>
+ 						<Decimation>
+ 							<InputSampleRate>20</InputSampleRate>
+ 							<Factor>1</Factor>
+ 							<Offset>0</Offset>
+ 							<Delay>1.65</Delay>
+ 							<Correction>1.65</Correction>
+ 						</Decimation>
+ 						<StageGain>
+ 							<Value>1</Value>
+ 							<Frequency>0</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 				</Response>
+ 			</Channel><Channel code="BHE" startDate="2022-04-08T00:00:00" restrictedStatus="open" locationCode="">
+ 				<Latitude>44.0981</Latitude>
+ 				<Longitude>19.9917</Longitude>
+ 				<Elevation>1000</Elevation>
+ 				<Depth>3</Depth>
+ 				<Azimuth>90</Azimuth>
+ 				<Dip>0</Dip>
+ 				<SampleRate>20</SampleRate>
+ 				<ClockDrift>0</ClockDrift>
+ 				<Sensor>
+ 					<Description>Streckeisen_STS-1_LP360_SG2400_STgroundVel</Description>
+ 				</Sensor>
+ 				<DataLogger>
+ 					<Description>Quanterra_Q330HR_PG1_FR20_ADHR_LRbelow100_DENone</Description>
+ 				</DataLogger>
+ 				<Response xsi:schemaLocation="http://www.fdsn.org/xml/station/1">
+ 					<InstrumentSensitivity>
+ 						<Value>+4.16404E+09</Value>
+ 						<Frequency>4.2486111</Frequency>
+ 						<InputUnits>
+ 							<Name>m/s</Name>
+ 							<Description>Velocity in Meters Per Second</Description>
+ 						</InputUnits>
+ 						<OutputUnits>
+ 							<Name>count</Name>
+ 							
+ 						</OutputUnits>
+ 					</InstrumentSensitivity>
+ 					<Stage number="1" resourceId="NRL:AnaPAZ_IUmPs_NZ2_NP4_PH7d8e0f3_AN3948.58_FN0.02::NRL:Gain_SG2400_FN0.02">
+ 						<PolesZeros>
+ 							<InputUnits>
+ 								<Name>m/s</Name>
+ 								<Description>Velocity in Meters Per Second</Description>
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>V</Name>
+ 								
+ 							</OutputUnits>
+ 							<PzTransferFunctionType>LAPLACE (RADIANS/SECOND)</PzTransferFunctionType>
+ 							<NormalizationFactor>3948.58</NormalizationFactor>
+ 							<NormalizationFrequency>0.02</NormalizationFrequency>
+ 							<Zero number="0">
+ 								<Real>0</Real>
+ 								<Imaginary>0</Imaginary>
+ 							</Zero>
+ 							<Zero number="1">
+ 								<Real>0</Real>
+ 								<Imaginary>0</Imaginary>
+ 							</Zero>
+ 							<Pole number="0">
+ 								<Real>-0.01234</Real>
+ 								<Imaginary>-0.01234</Imaginary>
+ 							</Pole>
+ 							<Pole number="1">
+ 								<Real>-0.01234</Real>
+ 								<Imaginary>0.01234</Imaginary>
+ 							</Pole>
+ 							<Pole number="2">
+ 								<Real>-39.18</Real>
+ 								<Imaginary>-49.12</Imaginary>
+ 							</Pole>
+ 							<Pole number="3">
+ 								<Real>-39.18</Real>
+ 								<Imaginary>49.12</Imaginary>
+ 							</Pole>
+ 						</PolesZeros>
+ 						<StageGain>
+ 							<Value>2400</Value>
+ 							<Frequency>0.02</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 					<Stage number="2" resourceId="NRL:AnaPAZ_IUV_NZ0_NP0_PHd41d8cd_AN1_FN1::NRL:Gain_SG1_FN1">
+ 						<PolesZeros>
+ 							<InputUnits>
+ 								<Name>V</Name>
+ 								<Description>Volt</Description>
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>V</Name>
+ 								<Description>Volt</Description>
+ 							</OutputUnits>
+ 							<PzTransferFunctionType>LAPLACE (RADIANS/SECOND)</PzTransferFunctionType>
+ 							<NormalizationFactor>1</NormalizationFactor>
+ 							<NormalizationFrequency>1</NormalizationFrequency>
+ 						</PolesZeros>
+ 						<StageGain>
+ 							<Value>1</Value>
+ 							<Frequency>1</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 					<Stage number="3" resourceId="NRL:ADC_SF1.67772ep06_IR20_ED0">
+ 						<Coefficients>
+ 							<InputUnits>
+ 								<Name>V</Name>
+ 								<Description>Volt</Description>
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>count</Name>
+ 								
+ 							</OutputUnits>
+ 							<CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+ 							<Numerator number="0">1.000000e+00</Numerator>
+ 						</Coefficients>
+ 						<Decimation>
+ 							<InputSampleRate>20</InputSampleRate>
+ 							<Factor>1</Factor>
+ 							<Offset>0</Offset>
+ 							<Delay>0</Delay>
+ 							<Correction>0</Correction>
+ 						</Decimation>
+ 						<StageGain>
+ 							<Value>1.67772e+06</Value>
+ 							<Frequency>0</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 					<Stage number="4" resourceId="NRL:Dec_IR20_OR20_NS1-DC67-1_NH338059b">
+ 						<Coefficients>
+ 							<InputUnits>
+ 								<Name>count</Name>
+ 								
+ 							</InputUnits>
+ 							<OutputUnits>
+ 								<Name>count</Name>
+ 								
+ 							</OutputUnits>
+ 							<CfTransferFunctionType>DIGITAL</CfTransferFunctionType>
+ 							<Numerator number="0">-5.615753e-17</Numerator>
+ 							<Numerator number="1">6.623602e-12</Numerator>
+ 							<Numerator number="2">3.057450e-11</Numerator>
+ 							<Numerator number="3">-8.216988e-10</Numerator>
+ 							<Numerator number="4">8.093371e-09</Numerator>
+ 							<Numerator number="5">-3.213791e-07</Numerator>
+ 							<Numerator number="6">1.406786e-06</Numerator>
+ 							<Numerator number="7">-9.740617e-07</Numerator>
+ 							<Numerator number="8">3.804389e-07</Numerator>
+ 							<Numerator number="9">1.473952e-06</Numerator>
+ 							<Numerator number="10">-1.838662e-06</Numerator>
+ 							<Numerator number="11">1.156178e-05</Numerator>
+ 							<Numerator number="12">-3.690158e-05</Numerator>
+ 							<Numerator number="13">-5.543813e-04</Numerator>
+ 							<Numerator number="14">4.243090e-04</Numerator>
+ 							<Numerator number="15">-3.109297e-04</Numerator>
+ 							<Numerator number="16">-1.258860e-04</Numerator>
+ 							<Numerator number="17">9.440619e-04</Numerator>
+ 							<Numerator number="18">-2.100400e-03</Numerator>
+ 							<Numerator number="19">3.400575e-03</Numerator>
+ 							<Numerator number="20">-4.484131e-03</Numerator>
+ 							<Numerator number="21">4.863760e-03</Numerator>
+ 							<Numerator number="22">-4.000111e-03</Numerator>
+ 							<Numerator number="23">1.432487e-03</Numerator>
+ 							<Numerator number="24">3.070558e-03</Numerator>
+ 							<Numerator number="25">-9.355693e-03</Numerator>
+ 							<Numerator number="26">1.675915e-02</Numerator>
+ 							<Numerator number="27">-2.385188e-02</Numerator>
+ 							<Numerator number="28">2.965456e-02</Numerator>
+ 							<Numerator number="29">-3.449008e-02</Numerator>
+ 							<Numerator number="30">2.880703e-02</Numerator>
+ 							<Numerator number="31">-1.587449e-02</Numerator>
+ 							<Numerator number="32">-1.102368e-02</Numerator>
+ 							<Numerator number="33">6.069288e-02</Numerator>
+ 							<Numerator number="34">-1.678707e-01</Numerator>
+ 							<Numerator number="35">6.730037e-01</Numerator>
+ 							<Numerator number="36">5.809668e-01</Numerator>
+ 							<Numerator number="37">-1.857361e-01</Numerator>
+ 							<Numerator number="38">8.478999e-02</Numerator>
+ 							<Numerator number="39">-3.299686e-02</Numerator>
+ 							<Numerator number="40">1.727490e-03</Numerator>
+ 							<Numerator number="41">1.617753e-02</Numerator>
+ 							<Numerator number="42">-2.692098e-02</Numerator>
+ 							<Numerator number="43">2.631203e-02</Numerator>
+ 							<Numerator number="44">-2.377713e-02</Numerator>
+ 							<Numerator number="45">1.857797e-02</Numerator>
+ 							<Numerator number="46">-1.221257e-02</Numerator>
+ 							<Numerator number="47">6.142199e-03</Numerator>
+ 							<Numerator number="48">-1.271813e-03</Numerator>
+ 							<Numerator number="49">-1.981425e-03</Numerator>
+ 							<Numerator number="50">3.615483e-03</Numerator>
+ 							<Numerator number="51">-3.920261e-03</Numerator>
+ 							<Numerator number="52">3.338360e-03</Numerator>
+ 							<Numerator number="53">-2.330047e-03</Numerator>
+ 							<Numerator number="54">1.281130e-03</Numerator>
+ 							<Numerator number="55">-4.412842e-04</Numerator>
+ 							<Numerator number="56">-8.315378e-05</Numerator>
+ 							<Numerator number="57">2.912945e-04</Numerator>
+ 							<Numerator number="58">-5.351186e-04</Numerator>
+ 							<Numerator number="59">-5.453063e-06</Numerator>
+ 							<Numerator number="60">6.384399e-06</Numerator>
+ 							<Numerator number="61">-2.543027e-06</Numerator>
+ 							<Numerator number="62">2.153831e-06</Numerator>
+ 							<Numerator number="63">-3.962259e-08</Numerator>
+ 							<Numerator number="64">-4.023585e-07</Numerator>
+ 							<Numerator number="65">1.132534e-06</Numerator>
+ 							<Numerator number="66">-2.578671e-07</Numerator>
+ 						</Coefficients>
+ 						<Decimation>
+ 							<InputSampleRate>20</InputSampleRate>
+ 							<Factor>1</Factor>
+ 							<Offset>0</Offset>
+ 							<Delay>1.65</Delay>
+ 							<Correction>1.65</Correction>
+ 						</Decimation>
+ 						<StageGain>
+ 							<Value>1</Value>
+ 							<Frequency>0</Frequency>
+ 						</StageGain>
+ 					</Stage>
+ 				</Response>
+ 			</Channel></Station></Network></FDSNStationXML>

@@ -1,0 +1,8 @@
+source,origin_utc,magnitude,type,time_err_s,lat,lon,lat_err_km,lon_err_km,url
+RSZ processed,02:40:38.4,2.8,ML,0.3,44.644,20.265,1.223,1.271,https://www.seismo.gov.rs/Locirani/Katalog_eng.htm
+RSZ processed,02:51:25.4,2.1,ML,0.5,44.677,20.275,1.781,2.002,https://www.seismo.gov.rs/Locirani/Katalog_eng.htm
+RSZ homepage,02:40:37.5,2.8,M,,44.64,20.26,,,https://www.seismo.gov.rs/indexl.htm
+RSZ homepage,02:51:25.5,2.5,M,,44.64,20.26,,,https://www.seismo.gov.rs/indexl.htm
+RSZ automatic ledger,02:42:20.6,2.5,M,,44.69,20.16,,,https://www.seismo.gov.rs/Alerts/tableLat.php
+INFP 48834,02:40:36,2.9,ML,,44.667,20.2135,,,https://infp.ro/index.php?subpag=cutremure-recente
+USGS us7000u5tx,02:40:36,2.8,M,,44.657,20.262,,,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5tx/impact

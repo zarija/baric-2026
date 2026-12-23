@@ -1,0 +1,55 @@
+station,place,country,kind,latitude,longitude,distance_km,bearing_deg,sample_Hz,picks
+AC.LSK,Leskovik,Albania,bulletin,40.149899,20.5987,501.927,176.728,,B
+AC.PHP,Peshkopi,Albania,bulletin,41.6847,20.4408,330.822,177.426,,B
+AC.PUK,Pukë,Albania,bulletin,42.042599,19.892599,292.238,185.994,,B
+BS.KKB,Krupnik,Bulgaria,bulletin,41.841702,23.1287,389.693,142.446,,B
+BS.VTS1,Vitosha,Bulgaria,bulletin,42.614399,23.234301,329.81,132.483,,B
+CR.CR21,Dežanovac,Croatia,additional,45.568,17.084,269.148,293.227,100,
+CR.CR34,Lipik,Croatia,additional,45.421,17.163,257.871,290.325,100 200,
+CR.MK05,Daruvar,Croatia,additional,45.595828,17.22088,260.401,294.704,200,
+CR.MK13,Našice,Croatia,initial,45.491752,18.092891,193.968,299.353,200,
+CR.MK17,Pakrac,Croatia,additional,45.435512,17.194071,256.08,290.837,200,
+CR.MK18,Vukovar,Croatia,initial,45.347446,19.007203,125.007,308.332,200,
+CR.MK25,Ilok (monastery),Croatia,initial,45.22468,19.377719,93.96,312.518,200,
+CR.MK32,Ilok (castle),Croatia,initial,45.224137,19.372856,94.204,312.336,200,
+CR.MK40,Požega,Croatia,initial,45.331099,17.675649,216.738,291.143,200,
+CR.MK45,Slavonski Brod,Croatia,initial,45.151857,18.016997,185.168,288.077,200,
+CR.MK47,Velika,Croatia,initial,45.457184,17.661277,222.804,294.453,200,
+CR.MK50,Vinkovci,Croatia,initial,45.289068,18.80445,134.48,302.021,200,
+CR.MK58,Slatina,Croatia,additional,45.700546,17.701447,231.812,300.939,200,
+CR.MK59,Osijek,Croatia,initial,45.561122,18.67539,160.027,309.478,200,
+CR.MK61,Županja,Croatia,initial,45.072645,18.686346,132.499,290.969,200,
+CR.MK62,Drenovci,Croatia,initial,44.919764,18.908489,110.737,285.775,200,
+GE.PSZ,Piszkéstető,Hungary,initial,47.91840001,19.89440001,363.748,355.679,100,B E
+HU.AMBH,Ambrózfalva,Hungary,additional,46.3501,20.7258,191.701,10.703,100,
+HU.BEHE,Becsehely,Hungary,bulletin,46.4706,16.7757,338.071,307.849,,B
+HU.MORH,Mórágy,Hungary,additional,46.2149,18.6435,214.365,324.482,100,A B E
+HU.SOP,Sopron,Hungary,bulletin,47.6833,16.5583,441.003,321.041,,B
+HU.TRPA,Tarpa,Hungary,bulletin,48.1304,22.5391,423.82,23.512,,B
+ME.DRME,Dračevica,Montenegro,bulletin,42.186715,19.184269,288.136,197.954,,B E
+ME.KOME,Bakovići (Kolašin),Montenegro,bulletin,42.850528,19.515236,209.631,196.884,,B E
+MN.BLY,Banja Luka,Bosnia and Herzegovina,initial,44.7488,17.1839,243.472,273.485,100,B
+MN.DIVS,Divčibare,Serbia,digital+chart,44.0981,19.9917,65.755,199.163,40 100,A B D E
+MN.PDG,Podgorica,Montenegro,initial,42.4297,19.2608,260.474,198.394,100,B
+RO.MDVR,Moldovița,Romania,additional,44.7815,21.7128,115.461,82.604,100,A B D E
+RO.MLR,Muntele Roșu (Cheia),Romania,bulletin,45.4909,25.945,455.685,76.259,,B
+RO.TIM,Timișoara,Romania,additional,45.7365,21.2211,141.617,31.711,100,
+SJ.AVAS,Avala,Serbia,chart,44.69595,20.51315,20.325,77.608,,A B D E
+SJ.BARS,Barje,Serbia,bulletin,42.816477,21.81534,239.694,148.086,,B E
+SJ.BBLS,Bajina Bašta,Serbia,bulletin,43.865157,19.406053,111.348,218.044,,A B E
+SJ.BEO,Beograd,Serbia,bulletin,44.809297,20.471419,23.673,44.255,,A B D E
+SJ.BORS,Bor,Serbia,bulletin,44.09043,22.01765,153.099,113.682,,B E
+SJ.BOVS,Bovan,Serbia,bulletin,43.635172,21.70579,161.8,134.1,,B D
+SJ.FRGS,Fruška Gora,Serbia,chart,45.1573,19.8098,66.053,327.534,,A B E
+SJ.GOCS,Goč,Serbia,bulletin,43.56244,20.87342,131.133,157.932,,A B E
+SJ.GRUS,Gruža,Serbia,chart,43.888764,20.715084,92.728,156.948,,A B D E
+SJ.IVAS,Ivanjica,Serbia,bulletin,43.576676,20.152395,120.445,184.204,,A B E
+SJ.KUBS,Kučevo,Serbia,bulletin,44.41226,21.67489,115.247,103.162,,A B
+SJ.PRVS,Prvonek,Serbia,bulletin,42.50759,22.07616,280.117,147.929,,B
+SJ.SJES,Sjenica,Serbia,bulletin,43.261405,19.973146,156.896,188.575,,A B E
+SJ.TEKS,Tekeriš,Serbia,chart,44.549344,19.528069,59.325,258.617,,A D E
+SJ.TRUS,Trudelj,Serbia,chart,44.223525,20.406266,49.542,166.583,,A B E
+SJ.VRSS,Vršački breg,Serbia,chart,45.12276,21.32477,98.445,57.885,,A B D E
+SJ.ZAGS,Zaječar,Serbia,bulletin,43.812589,22.232787,182.937,120.19,,B D
+SJ.ZAPS,Zavoj,Serbia,bulletin,43.273577,22.633529,244.294,128.196,,B E
+SL.CEY,Cerknica,Slovenia,bulletin,45.7381,14.4221,472.99,286.78,,B

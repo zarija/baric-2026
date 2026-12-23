@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# Preserve the checksums of downloaded files and transcribed measurements.
+data/** -text
+# Keep provider indentation in the original StationXML, including mixed tabs.
+data/**/*.xml -whitespace
+data/**/*.md text eol=lf
+*.mseed binary
+*.grib2 binary
+inputs.csv text eol=lf

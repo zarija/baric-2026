@@ -1,0 +1,3 @@
+group,emsc_id,display_row,network,station,distance_deg,event_azimuth_deg,am_flag,phase,pick_utc,residual_s,T_flag,author
+B,2103299,51,RO,TIM,1.282,31,,Pn,2026-12-12 02:41:02.0,-0.30,T,BUC
+B,2103299,69,HU,AMBH,1.733,11,,Pg,2026-12-12 02:41:11.4,1.00,T,BUD

@@ -1,0 +1,5 @@
+date,origin_utc,latitude_N,longitude_E,depth_km,M,region,source
+2026-12-12,02:40:37.3,44.68,20.18,0,3.2,Srbija Obrenovac,https://www.seismo.gov.rs/Alerts/tableLat.php
+2026-12-12,02:42:20.6,44.69,20.16,0,2.5,Srbija Obrenovac,https://www.seismo.gov.rs/Alerts/tableLat.php
+2026-12-12,02:44:20.2,44.80,19.94,0,2.5,Srbija Kupinovo,https://www.seismo.gov.rs/Alerts/tableLat.php
+2026-12-12,02:51:25.5,44.68,20.21,9,2.6,Srbija Obrenovac,https://www.seismo.gov.rs/Alerts/tableLat.php
