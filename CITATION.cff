@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite the EarthArXiv preprint."
+type: software
+title: "Seismic and infrasound analysis of the 2026 Barič explosion sequence"
+repository-code: "https://github.com/zarija/baric-2026"
+authors:
+  - family-names: Lukić
+    given-names: Zarija
+    orcid: "https://orcid.org/0009-0007-5730-7838"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Reconstructing the 2026 explosion sequence at Barič (Serbia) from public seismic and infrasound records"
+  authors:
+    - family-names: Lukić
+      given-names: Zarija
+      orcid: "https://orcid.org/0009-0007-5730-7838"
+    - family-names: Prodanović
+      given-names: Tijana
+      orcid: "https://orcid.org/0000-0001-9829-290X"
+    - family-names: Ilić
+      given-names: Dragana
+      orcid: "https://orcid.org/0000-0002-1134-4015"
+  journal: EarthArXiv
+  year: 2026
+  doi: "10.31223/X5B84S"

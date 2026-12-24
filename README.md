@@ -1,5 +1,9 @@
 # Reconstructing the 2026 explosion sequence at Barič (Serbia) from public seismic and infrasound records
 
+Zarija Lukić, Tijana Prodanović and Dragana Ilić (2026) ·
+[EarthArXiv preprint](https://doi.org/10.31223/X5B84S) ·
+[Code for the preprint](https://github.com/zarija/baric-2026/tree/submission-2026-12-23)
+
 We identify **five distinct explosive events and a likely sixth** at the
 Prva Iskra factory in Barič, near Belgrade, on 12 December 2026. We use public
 seismic and infrasound records to estimate the timing, relative locations
