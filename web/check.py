@@ -1,10 +1,19 @@
-"""Inspect the public viewer channels independently of the scientific build."""
+"""Check the public pages independently of the scientific build.
+
+The viewer must hold 30 minutes of each channel. The explainer tables must match
+results/events.csv, and every page may load only files from this folder.
+"""
 
 import base64
+import csv
 import json
+import re
+from html.parser import HTMLParser
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent
+PAGES = ("index.html", "sr.html", "viewer.html")
+EXPLAINERS = ("index.html", "sr.html")
 DIVS = {"BHZ", "BHN", "BHE"}
 IZH = {"IZH1", "IZH2", "IZH3", "IZH4"}
 BANDS = ("", "Low", "High")
@@ -43,6 +52,61 @@ def validate(public):
             raise ValueError(f"Unexpected Divčibare clock for {name}")
 
 
+class Page(HTMLParser):
+    """Collect the links and table cells of one page."""
+
+    def __init__(self, path):
+        super().__init__()
+        self.links, self.ids, self.rows, self.cell = [], set(), [], None
+        self.feed(path.read_text(encoding="utf8"))
+
+    def handle_starttag(self, tag, attrs):
+        self.links += [(tag, value) for key, value in attrs if key in ("href", "src")]
+        self.ids.update(value for key, value in attrs if key == "id")
+        if tag == "tr":
+            self.rows.append([])
+        elif tag in ("th", "td"):
+            self.cell = []
+
+    def handle_endtag(self, tag):
+        if tag in ("th", "td") and self.cell is not None:
+            self.rows[-1].append("".join(self.cell).strip())
+            self.cell = None
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+
+def check_pages():
+    with (WEB.parent / "results/events.csv").open(encoding="utf8") as f:
+        events = {row["event"]: row for row in csv.DictReader(f)}
+    for name in PAGES:
+        page = Page(WEB / name)
+        for tag, url in page.links:
+            if re.match(r"[a-z]+:", url):
+                if tag != "a":
+                    raise ValueError(f"{name} loads {url} from another site")
+            elif url.startswith("#"):
+                if url[1:] not in page.ids:
+                    raise ValueError(f"{name} links to missing section {url}")
+            elif not (WEB / url.split("#")[0]).is_file():
+                raise ValueError(f"{name} links to missing file {url}")
+        if name not in EXPLAINERS:
+            continue
+        # Table 1: event, time, part of the site, percent of B and tons of TNT.
+        rows = [row for row in page.rows if row and row[0].split()[0] in events]
+        if [row[0].split()[0] for row in rows] != list(events):
+            raise ValueError(f"{name} lists different events from results/events.csv")
+        for row in rows:
+            expected = events[row[0].split()[0]]
+            numbers = [re.sub(r"\D", "", cell) for cell in row[3:5]]
+            if [row[1]] + numbers != [expected[k] for k in ("origin_CET", "percent_B", "TNT_t")]:
+                raise ValueError(f"{name} differs from results/events.csv for {row[0]}")
+
+
 if __name__ == "__main__":
     validate(payload(WEB / "figure2.js"))
+    check_pages()
     print("Verified 30 minutes of Divčibare and Gura Zlata viewer data.")
+    print(f"Checked links in {len(PAGES)} pages and the event tables against results/events.csv.")

@@ -306,5 +306,11 @@
     c.onpointerleave=e=>{if(drag===null&&e.pointerType==="mouse"){cursor=null;schedule();}};
   }
   window.addEventListener("resize",schedule);
-  update();
+  if (location.hash === "#divcibare") {
+    // Show C's ground wave and the later airwave from B in the same window.
+    event="B";
+    lo=d.ground.B-30;
+    hi=lo+240;
+    $("rms").click();
+  } else update();
 })();

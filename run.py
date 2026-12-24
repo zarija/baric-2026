@@ -110,8 +110,8 @@ def remove_legacy_tables():
 
 def run(target):
     if target == "web":
-        require_tables(TIMING_TABLES + ("delay_divs",), "exporting the viewer")
-        scripts = [ROOT / "web/export.py"]
+        require_tables(FIGURE_TABLES + ("delay_divs",), "exporting the web pages")
+        scripts = [ROOT / "web/export.py", ROOT / "web/pictures.py"]
     else:
         if target == "figures":
             require_tables(FIGURE_TABLES, "plotting figures")

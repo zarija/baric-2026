@@ -87,3 +87,6 @@ results/**
 !/data/controls/MN.BLY.control.2026-12-1[01].mseed
 !/data/controls/MN.PDG.control.2026-12-0[2-9].mseed
 !/data/controls/MN.PDG.control.2026-12-1[01].mseed
+
+# Pictures on the explainer pages, drawn by web/pictures.py.
+!/web/img/*.svg
