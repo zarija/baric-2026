@@ -6,14 +6,21 @@
 <meta name="color-scheme" content="light">
 <title>Barič waveforms</title>
 <link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="nav.css">
 <script defer src="figure2.js"></script>
 <script defer src="viewer.js"></script>
 </head>
 <body>
 <main>
 <header>
+  <nav aria-label="Main">
+    <a href="index.html">Summary</a>
+    <a href="viewer.html" aria-current="page">Waveform viewer</a>
+    <a href="https://doi.org/10.31223/X5B84S" rel="external">Paper</a>
+    <a href="https://github.com/zarija/baric-2026" rel="external">GitHub</a>
+  </nav>
   <h1>Barič waveforms</h1>
-  <p>12 December 2026 · Local time (CET) · <a href="index.html">About the explosions</a></p>
+  <p>12 December 2026 · Local time (CET)</p>
 </header>
 <noscript>Enable JavaScript to view the recordings.</noscript>
 <p id="missing" hidden>Keep <code>figure2.js</code> in the same folder as <code>viewer.html</code> to load the recordings.</p>
@@ -72,7 +79,7 @@
     <canvas id="seismic" aria-label="Divčibare ground motion"></canvas>
     <div class="heading">
       <div>
-        <h2>Gura Zlata <span>· Pressure · 214 km</span></h2>
+        <h2>Gura Zlata (Romania) <span>· Pressure · 214 km</span></h2>
         <div class="note"><span id="airNote"></span><output id="airValue"></output></div>
       </div>
       <div>

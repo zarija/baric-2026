@@ -1,0 +1,29 @@
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  margin: -10px 0 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.4;
+}
+nav a {
+  padding: 11px 0;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+nav a[aria-current] { color: inherit; font-weight: 600; box-shadow: 0 2px #226899 }
+nav a[lang] { margin-left: auto; color: #226899 }
+nav a:hover { color: #226899; text-decoration: underline; text-underline-offset: 3px }
+nav a[rel="external"]::after { content: " ↗"; font-size: .85em }
+@media (max-width: 560px) {
+  nav { font-size: 13px; column-gap: 12px; margin-bottom: 12px }
+}
+@media (max-width: 400px) {
+  nav { column-gap: 9px }
+  nav a[rel="external"]::after { content: none }
+}
+@media (max-width: 355px) {
+  nav { font-size: 12px; column-gap: 7px }
+}

@@ -15,7 +15,6 @@ p, ul { margin: 0 0 1rem }
 li { margin-bottom: .4rem }
 a { color: #226899; text-underline-offset: 2px }
 :focus-visible { outline: 2px solid #2575b7; outline-offset: 2px }
-nav { text-align: right; font-size: .9rem }
 .subtitle { font-size: 1.15rem; color: var(--muted) }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.2rem 0 1.6rem }
 .button {
