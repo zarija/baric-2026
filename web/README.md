@@ -6,6 +6,10 @@ general audience in English (`index.html`) and Serbian (`sr.html`). The
 (`viewer.html`) shows the recordings. All three pages also work offline from
 this folder and require no installation.
 
+The tab icon `img/icon.svg` is drawn by hand (unlike the other pictures, it
+does not come from `pictures.py`). `img/icon-180.png` is the same icon for
+phone home screens, so update both together.
+
 ## Summary in two languages
 
 The two summary pages share `site.css` and the pictures in `img/`. They restate

@@ -91,3 +91,4 @@ results/**
 # Pictures on the explainer pages, drawn by web/pictures.py.
 !/web/img/*.svg
 !/web/img/preview-*.png
+!/web/img/icon-180.png
