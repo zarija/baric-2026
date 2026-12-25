@@ -1,17 +1,19 @@
-"""Draw the pictures on the summary pages in English and Serbian.
+"""Draw the summary illustrations and the link previews for all three pages.
 
 Run python -B run.py web from the release root after generating the analysis
 tables. The pictures reuse the inputs of Figures 1–3, simplified for a general
-audience. Their words come from LABELS. The page text is in index.html and sr.html.
+audience. LABELS holds the bilingual text. The viewer preview uses the exported samples.
 """
 
 import json
+from base64 import b64decode
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 
 from avala import delay
+from check import payload
 from plots.chronology import avala_pairs
 from plots.receivers import GEOGRAPHY, LOCAL, coords, load_sites
 from plots.sequence import COLOUR, inputs
@@ -180,16 +182,74 @@ def two_waves(words):
     return fig
 
 
+def avala_trace(ax, start, end, *, width=0.55, color="#3b5971", fill="#d9e4ec"):
+    """Use the same chart columns in the article illustration and the link preview."""
+    times, heights, markers = avala_pairs()
+    view = (times >= start - 1) & (times <= end + 1)
+    ax.set_xlim(start, end)
+    ax.fill_between(times[view], 0, heights[view], step="mid", lw=0, color=fill)
+    ax.step(times[view], heights[view], where="mid", color=color, lw=width)
+    return times, heights, markers
+
+
+def save_preview(words, language):
+    """Avala at thumbnail size, with brackets joining the two peaks of each pair."""
+    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=150)
+    fig.subplots_adjust(left=0.05, right=0.95, bottom=0.20, top=0.95)
+    times, heights, markers = avala_trace(
+        ax, sec("03:36:50"), sec("03:53:05"), width=1.25, color=GROUND, fill="#c2d8e7"
+    )
+    ax.set_ylim(0, 225)
+    ax.set_axis_off()
+    for event, (_, i, j) in markers.items():
+        a, b = times[i], times[j]
+        top = max(heights[i], heights[j]) + 23
+        ax.plot([a, a, b, b], [heights[i] + 11, top, top, heights[j] + 11], color=SLATE, lw=1.55)
+        ax.text((a + b) / 2, top + 4, event, ha="center", va="bottom", weight="bold", fontsize=22)
+        ground, = ax.plot(a, heights[i], "o", color=GROUND, ms=13, mec="white", mew=1.2)
+        air, = ax.plot(b, heights[j], "v", color=AIR, ms=14, mec="white", mew=1.2)
+    fig.legend(
+        [ground, air], [words["ground_wave"], words["air_wave"]], loc="lower center",
+        ncol=2, frameon=False, fontsize=18, handlelength=1, handletextpad=0.35,
+        columnspacing=1.35, borderaxespad=0.7,
+    )
+    fig.savefig(IMG / f"preview-{language}.png", facecolor="white", metadata={"Software": None})
+    plt.close(fig)
+
+
+def save_viewer_preview():
+    """One minute of unfiltered vertical motion at Divčibare around B's arrival."""
+    trace = payload(ROOT / "web/figure2.js")["samples"]["BHZ"]
+    counts = np.frombuffer(b64decode(trace["data"]), dtype="<i4")
+    times = trace["start"] + np.arange(len(counts)) / trace["hz"]
+    start, end = sec("03:40:30"), sec("03:41:30")
+    view = (times >= start - 0.1) & (times <= end + 0.1)
+
+    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=150)
+    fig.subplots_adjust(left=0.055, right=0.945, bottom=0.185, top=0.79)
+    ax.plot(times[view], counts[view], color="#2289e6", lw=1.5)
+    ax.set(xlim=(start, end), yticks=[])
+    ax.margins(y=0.08)
+    ax.spines[:].set_visible(False)
+    ticks = ["03:40:40", "03:41:00", "03:41:20"]
+    ax.set_xticks([sec(t) for t in ticks], ticks)
+    ax.tick_params(axis="x", pad=8, length=0, labelsize=17, colors=SLATE)
+    ax.grid(axis="x", color="#dfe7ed", lw=0.9)
+    ax.text(
+        0.5, 1.05, "Divčibare · Ground motion", transform=ax.transAxes,
+        ha="center", va="bottom", fontsize=21, weight="bold", color=INK,
+    )
+    fig.savefig(IMG / "preview-viewer.png", facecolor="white", metadata={"Software": None})
+    plt.close(fig)
+
+
 def avala(words):
     """Figure 2a: the five pairs of peaks on the Avala chart."""
-    times, heights, markers = avala_pairs()
     fig, ax = plt.subplots(figsize=(WIDTH, 2.75), layout="constrained")
     start, end = sec("03:36:30"), sec("03:55:00")
-    view = (times >= start - 1) & (times <= end + 1)
-    ax.set(xlim=(start, end), ylim=(0, 168))
+    times, heights, markers = avala_trace(ax, start, end)
+    ax.set_ylim(0, 168)
     bare(ax)
-    ax.fill_between(times[view], 0, heights[view], step="mid", lw=0, color="#d9e4ec")
-    ax.step(times[view], heights[view], where="mid", color="#3b5971", lw=0.55)
     ax.axhline(160, color=SLATE, lw=0.6, ls=(0, (4, 3)))
     ax.text(sec("03:46:10"), 163, words["edge"], color=SLATE, fontsize=8.5, va="bottom")
     for event, (onset, i, j) in markers.items():
@@ -380,10 +440,12 @@ def main():
     for language, words in LABELS.items():
         save(two_waves(words), "waves", language)
         save(avala(words), "avala", language)
+        save_preview(words, language)
         save(stations(words, sites, geography), "stations", language)
         save(positions(words), "positions", language)
         save(timeline(words), "timeline", language)
-    print(f"Wrote {len(list(IMG.glob('*.svg')))} pictures to {IMG.relative_to(ROOT)}.")
+    save_viewer_preview()
+    print(f"Wrote illustrations and link previews to {IMG.relative_to(ROOT)}.")
 
 
 if __name__ == "__main__":
