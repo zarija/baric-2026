@@ -1,7 +1,8 @@
 """Check the public pages independently of the scientific build.
 
 The viewer must hold 30 minutes of each channel. The explainer tables must match
-results/events.csv, and every page may load only files from this folder.
+results/events.csv, and every page may load only files from this folder. Each
+page's link preview must point to its own address and picture.
 """
 
 import base64
@@ -12,8 +13,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent
+SITE = "https://zarija.github.io/baric-2026/"
 PAGES = ("index.html", "sr.html", "viewer.html")
 EXPLAINERS = ("index.html", "sr.html")
+PREVIEWS = {"index.html": "preview-en.png", "sr.html": "preview-sr.png",
+            "viewer.html": "preview-viewer.png"}
 DIVS = {"BHZ", "BHN", "BHE"}
 IZH = {"IZH1", "IZH2", "IZH3", "IZH4"}
 BANDS = ("", "Low", "High")
@@ -53,17 +57,23 @@ def validate(public):
 
 
 class Page(HTMLParser):
-    """Collect the links and table cells of one page."""
+    """Collect the links, preview tags and table cells of one page."""
 
     def __init__(self, path):
         super().__init__()
         self.links, self.ids, self.rows, self.cell = [], set(), [], None
+        self.preview = {"og:url": [], "og:image": []}
         self.feed(path.read_text(encoding="utf8"))
 
     def handle_starttag(self, tag, attrs):
         self.links += [(tag, value) for key, value in attrs if key in ("href", "src")]
         self.ids.update(value for key, value in attrs if key == "id")
-        if tag == "tr":
+        if tag == "meta":
+            meta = dict(attrs)
+            key = meta.get("property")
+            if key in self.preview:
+                self.preview[key].append(meta.get("content"))
+        elif tag == "tr":
             self.rows.append([])
         elif tag in ("th", "td"):
             self.cell = []
@@ -83,6 +93,13 @@ def check_pages():
         events = {row["event"]: row for row in csv.DictReader(f)}
     for name in PAGES:
         page = Page(WEB / name)
+        address = SITE if name == "index.html" else SITE + name
+        if page.preview["og:url"] != [address]:
+            raise ValueError(f"{name} must have one og:url pointing to {address}")
+        # Pages publishes img/ unchanged, so the local file is the deployed preview.
+        image = f"{SITE}img/{PREVIEWS[name]}"
+        if page.preview["og:image"] != [image] or not (WEB / "img" / PREVIEWS[name]).is_file():
+            raise ValueError(f"{name} must have one og:image pointing to {image}")
         for tag, url in page.links:
             if re.match(r"[a-z]+:", url):
                 if tag != "a":
@@ -109,4 +126,4 @@ if __name__ == "__main__":
     validate(payload(WEB / "figure2.js"))
     check_pages()
     print("Verified 30 minutes of Divčibare and Gura Zlata viewer data.")
-    print(f"Checked links in {len(PAGES)} pages and the event tables against results/events.csv.")
+    print(f"Checked links and previews on {len(PAGES)} pages. Tables match results/events.csv.")

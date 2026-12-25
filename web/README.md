@@ -14,10 +14,9 @@ phone home screens, so update both together.
 
 The two summary pages share `site.css` and the pictures in `img/`. They restate
 the article and add no results. Edit the text in `index.html` and
-`sr.html` together. [check.py](check.py) compares both event tables with
-`results/events.csv` and confirms that every page loads only files from this
-folder. [pictures.py](pictures.py) draws each picture in both languages from
-the inputs of Figures 1–3. Its `LABELS` hold the words.
+`sr.html` together. [check.py](check.py) checks the event tables, links and
+link previews. [pictures.py](pictures.py) draws each picture in both languages
+from the inputs of Figures 1–3. Its `LABELS` hold the words.
 
 ## Reading the records
 
