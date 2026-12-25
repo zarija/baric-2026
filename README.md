@@ -16,6 +16,11 @@ A single explosion can shake the ground twice. At Avala, seismic waves
 traveling through rock arrived first. The slower pressure wave traveled
 through the air and shook the ground again about 57 seconds later.
 
+![Ten peaks on the Avala seismogram form five pairs about 57 seconds apart.](web/img/avala-en.svg)
+
+*Each bracket pairs the seismic wave from one explosion with its later sound wave.
+The orange dashed line marks when the seismic wave from the likely sixth event, B′, would have arrived.*
+
 ## Explore the data
 
 The [viewer](https://zarija.github.io/baric-2026/viewer.html) includes 30 minutes of
