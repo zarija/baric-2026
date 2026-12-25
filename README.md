@@ -4,6 +4,8 @@ Zarija Lukić, Tijana Prodanović and Dragana Ilić (2026) ·
 [EarthArXiv preprint](https://doi.org/10.31223/X5B84S) ·
 [Code for the preprint](https://github.com/zarija/baric-2026/tree/submission-2026-12-23)
 
+**[Read the summary](https://zarija.github.io/baric-2026/)** · **[Explore the recordings](https://zarija.github.io/baric-2026/viewer.html)** · **[View the event table](results/events.csv)** · **[Get the data](#get-the-data)** · **[Reproduce the results](#reproduce-the-study)**
+
 We identify **five distinct explosive events and a likely sixth** at the
 Prva Iskra factory in Barič, near Belgrade, on 12 December 2026. We use public
 seismic and infrasound records to estimate the timing, relative locations
@@ -14,16 +16,15 @@ A single explosion can shake the ground twice. At Avala, seismic waves
 traveling through rock arrived first. The slower pressure wave traveled
 through the air and shook the ground again about 57 seconds later.
 
-**[Explore the recordings](https://zarija.github.io/baric-2026/)** · **[View the event table](results/events.csv)** · **[Get the data](#get-the-data)** · **[Reproduce the results](#reproduce-the-study)**
-
 ## Explore the data
 
-The [viewer](https://zarija.github.io/baric-2026/) includes 30 minutes of
+The [viewer](https://zarija.github.io/baric-2026/viewer.html) includes 30 minutes of
 ground motion at Divčibare (40 Hz) and pressure at Gura Zlata (20 Hz).
 Choose **IZH1–4** for individual sensor recordings or **Figure 2 RMS** for
 the one-second amplitudes in the paper. To compare the two pressure pulses,
 select **D** and switch between 0.15–0.6 Hz and 1–5 Hz.
-For [offline use](web/README.md), open `web/index.html` in a browser.
+For [offline use](web/README.md), open `web/viewer.html` in a browser.
+The [summary](https://zarija.github.io/baric-2026/) explains the study in English and Serbian.
 
 The last two columns of the event table, `percent_B` and `TNT_t`, give the
 rounded estimates in Table 1. The minimum and maximum columns show sensitivity
@@ -51,7 +52,7 @@ Romanian and Austrian networks. See the
 
 ### Optional offline checks
 
-- `make check-bundled` verifies the bundled inputs, six result tables and viewer.
+- `make check-bundled` verifies the bundled inputs, six result tables and web pages.
 - `python3 -B analysis/fetch.py --list` lists missing files and their download URLs.
 
 ## Reproduce the study

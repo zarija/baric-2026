@@ -1,8 +1,19 @@
-# Barič waveforms
+# Public pages
 
-[Open the viewer](https://zarija.github.io/baric-2026/) or open `index.html`
-offline with `viewer.css`, `viewer.js` and `figure2.js` in the same directory.
-Both use the same recordings and require no installation.
+The [summary](https://zarija.github.io/baric-2026/) explains the study for a
+general audience in English (`index.html`) and Serbian (`sr.html`). The
+[waveform viewer](https://zarija.github.io/baric-2026/viewer.html)
+(`viewer.html`) shows the recordings. All three pages also work offline from
+this folder and require no installation.
+
+## Summary in two languages
+
+The two summary pages share `site.css` and the pictures in `img/`. They restate
+the article and add no results. Edit the text in `index.html` and
+`sr.html` together. [check.py](check.py) compares both event tables with
+`results/events.csv` and confirms that every page loads only files from this
+folder. [pictures.py](pictures.py) draws each picture in both languages from
+the inputs of Figures 1–3. Its `LABELS` hold the words.
 
 ## Reading the records
 
@@ -52,16 +63,18 @@ includes 02:35–03:05 UTC on 12 December 2026 from RO.IZH1–4, channel BDF.
   after filtering each calibrated recording. The 0.15–5 Hz band reproduces
   Figure 2c.
 
-## Optional viewer export
+## Optional export
 
-The bundled viewer is ready to open. Scientific builds leave it unchanged.
-To regenerate the display data after [reproducing the study](../README.md#reproduce-the-study),
-run this command from the repository root.
+The bundled pages are ready to open. Scientific builds leave them unchanged.
+To regenerate the viewer data and the pictures after
+[reproducing the study](../README.md#reproduce-the-study), run this command
+from the repository root.
 
 ```sh
 .venv/bin/python -B run.py web
 ```
 
 The export writes `web/figure2.js` with signed 32-bit integers for the
-original counts and 32-bit floats for processed values. The analysis uses
+original counts and 32-bit floats for processed values. It then redraws the
+pictures in `web/img/`. The analysis uses
 the [full provider files](../data/README.md) independently of these excerpts.

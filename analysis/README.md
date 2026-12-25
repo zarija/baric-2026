@@ -202,7 +202,7 @@ enabled. [run.py](../run.py) lists the scripts in execution order.
 | `make check` | Check an existing full build without recalculating it. |
 
 [verify.py](verify.py) defines the numerical tolerances and PDF checks.
-Scientific builds leave the [viewer data](../web/README.md) unchanged.
+Scientific builds leave the [web pages](../web/README.md) unchanged.
 Use `.venv/bin/python -B run.py web` after `make results` to regenerate them.
 
 ## Additional location checks
