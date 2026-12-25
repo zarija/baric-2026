@@ -4,7 +4,8 @@ Zarija Lukić, Tijana Prodanović and Dragana Ilić (2026) ·
 [EarthArXiv preprint](https://doi.org/10.31223/X5B84S) ·
 [Code for the preprint](https://github.com/zarija/baric-2026/tree/submission-2026-12-23)
 
-**[Read the summary](https://zarija.github.io/baric-2026/)** · **[Explore the recordings](https://zarija.github.io/baric-2026/viewer.html)** · **[View the event table](results/events.csv)** · **[Get the data](#get-the-data)** · **[Reproduce the results](#reproduce-the-study)**
+| [Read the summary](https://zarija.github.io/baric-2026/) | [Explore the recordings](https://zarija.github.io/baric-2026/viewer.html) | [Get the data](#get-the-data) | [Reproduce the results](#reproduce-the-study) |
+|:---:|:---:|:---:|:---:|
 
 We identify **five distinct explosive events and a likely sixth** at the
 Prva Iskra factory in Barič, near Belgrade, on 12 December 2026. We use public
