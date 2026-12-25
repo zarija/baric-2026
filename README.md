@@ -1,8 +1,7 @@
 # Reconstructing the 2026 explosion sequence at Barič (Serbia) from public seismic and infrasound records
 
 Zarija Lukić, Tijana Prodanović and Dragana Ilić (2026) ·
-[EarthArXiv preprint](https://doi.org/10.31223/X5B84S) ·
-[Code for the preprint](https://github.com/zarija/baric-2026/tree/submission-2026-12-23)
+[EarthArXiv preprint](https://doi.org/10.31223/X5B84S)
 
 | [Read the summary](https://zarija.github.io/baric-2026/) | [Explore the recordings](https://zarija.github.io/baric-2026/viewer.html) | [Get the data](#get-the-data) | [Reproduce the results](#reproduce-the-study) |
 |:---:|:---:|:---:|:---:|
@@ -91,3 +90,9 @@ For numerical results alone, run `make results`. If you only changed the
 plotting code, run `.venv/bin/python -B run.py figures` to reuse the existing
 tables. The [analysis guide](analysis/README.md) connects each figure and
 table in the Fast Report and its supplement to the code that produces it.
+
+## Citation
+
+If you refer to our results or use this analysis in your work, please cite:
+
+Lukić, Z. et al. (2026). *Reconstructing the 2026 explosion sequence at Barič (Serbia) from public seismic and infrasound records*. EarthArXiv. [https://doi.org/10.31223/X5B84S](https://doi.org/10.31223/X5B84S)
